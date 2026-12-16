@@ -1,0 +1,219 @@
+:root {
+  --bg: #f6f3ec;
+  --ink: #1a1814;
+  --muted: #6e685c;
+  --line: #ddd6c8;
+  --surface: #efe9de;
+  --accent: #2f5d50;
+  --dur: 0.28s;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 85% -5%, #e7f0ea 0%, transparent 55%),
+    linear-gradient(180deg, #faf7f1 0%, var(--bg) 45%, #ebe4d6 100%);
+  color: var(--ink);
+  font-family: "Outfit", system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+}
+
+.page {
+  min-height: 100%;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1.15rem, 4vw, 1.75rem) 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  animation: enter 0.5s var(--ease) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+
+  .app-link {
+    transition: none;
+  }
+}
+
+.back {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.back a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.back a:hover {
+  color: var(--ink);
+  border-bottom-color: currentColor;
+}
+
+.eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+
+.brand {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 9vw, 4rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+.brand--page {
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.tagline {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  max-width: 28rem;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+
+.prose h2,
+.apps h2 {
+  margin: 0 0 0.65rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.prose p {
+  margin: 0 0 0.85rem;
+  color: #2c2922;
+  font-size: 1.02rem;
+}
+
+.prose a {
+  text-underline-offset: 0.15em;
+}
+
+.prose code {
+  font-size: 0.9em;
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.updated {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.app-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.app-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.app-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.95rem 0.1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.app-link:hover,
+.app-link:focus-visible {
+  background: rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+
+.app-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.app-blurb {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.ad-slot {
+  padding: 0.85rem 1rem 1rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.45);
+  min-height: 100px;
+}
+
+.ad-slot__tag {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.55rem;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.15rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.foot a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.foot a:hover {
+  color: var(--ink);
+  border-bottom-color: currentColor;
+}
